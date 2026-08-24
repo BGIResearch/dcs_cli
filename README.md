@@ -124,7 +124,7 @@ dcs project current --output json              # 确认未报 not logged in
 | `project` | 项目列表、切换、详情、创建 |
 | `data` | Files 浏览、上传、下载、push 入仓 |
 | `table` | 数据表查询 |
-| `terminal` | 在线容器 open/exec/read/create |
+| `terminal` | 在线容器 open/exec/read/create/upload/download |
 | `analysis` | 个性化分析离线任务（非 WDL） |
 | `workflow` | WDL 工作流列表、规划、投递 |
 | `billing` | 计费组 |
@@ -197,7 +197,7 @@ dcs auth login --token dcs_pat_xxxx --output json
 | `dcs config set <key> <value>` | 写配置项 |
 | `dcs config language zh\|en` | 切换 CLI 语言 |
 
-常用 key：`base_url`、`client_app`（如 `dcs-cloud-cli`）、`encrypt`
+常用 key：`base_url`、`client_app`（如 `dcs-cloud-cli`）、`encrypt`、`tools.<ossutil|tosutil|obsutil|aws>`（外部下载工具路径）
 
 ---
 
@@ -205,8 +205,8 @@ dcs auth login --token dcs_pat_xxxx --output json
 
 | 命令 | 说明 |
 |------|------|
-| `dcs region ls` | 列出可用片区 |
-| `dcs region switch <region>` | 切换当前片区 |
+| `dcs region ls` | 列出当前用户可用片区（登录后写入 `available_regions`） |
+| `dcs region switch <region>` | 切换片区（接受 zone 代码或显示名；重置 `data_cwd` 并自动设置该区最近项目） |
 | `dcs region current` | 查看当前片区 |
 
 ---
@@ -231,13 +231,18 @@ dcs auth login --token dcs_pat_xxxx --output json
 
 | 命令 | 说明 |
 |------|------|
-| `dcs data ls` / `find` / `info` / `cd` / `pwd` / `rm` | 浏览与导航 |
-| `dcs data download --type web --path <云路径> --target <本机目录>` | 下载到本机 |
-| `dcs data upload --cluster-mode other --path <集群路径> --target /Files/...` | 集群文件上传到 Files |
+| `dcs data ls` / `find` / `info` / `cd` / `pwd` / `rm` | 浏览与导航（路径 cwd 相对，默认 `/Files`） |
+| `dcs data upload --type web --path <本机路径> --target /Files/...` | 本机小文件上传（约 ≤100MB，multipart） |
+| `dcs data upload --type oss --path <本机路径> --target /Files/...` | 本机大文件上传（内置 TOS SDK，推荐大文件） |
+| `dcs data upload --cluster-mode other --path <集群路径> --target /Files/...` | 集群已有文件上传到 Files |
+| `dcs data upload --cluster-mode batch_import --path <表格路径> --target /Files/...` | 表格批量导入（csv/xlsx/xls） |
+| `dcs data download --type web --path <云路径> --target <本机目录>` | 直接下载到本机（≤200MB，不支持 FastQ/bam/文件夹） |
+| `dcs data download --type raysync --path <云路径> [--download-mode client\|command]` | raysync 下载（需本机 raysync 工具） |
+| `dcs data download --type ossutil\|tosutil\|obsutil\|aws --path <云路径> --target <本机目录>` | 工具类下载（需对应 CLI，可用 `config set tools.<name>` 指定路径） |
 | `dcs data push <src> <dest>` | 容器 `/work/...` → Files |
 | `dcs data copy` / `move` | 复制 / 移动 |
 
-参数是 **`--path` / `--target`**，不是 `--source_path` / `--target_path`。
+下载参数为 **`--type` / `--path` / `--target`**（`-T` / `-p` / `-t` 简写）；`--source` 为 `--path` 的兼容别名。
 
 ---
 
@@ -259,7 +264,9 @@ dcs auth login --token dcs_pat_xxxx --output json
 | `dcs terminal open [--resource_id <id>]` | 打开容器 |
 | `dcs terminal exec -c '<cmd>'` | 容器内执行 |
 | `dcs terminal read/create/edit --path <容器绝对路径>` | 读写文件（read 仅文本） |
-| `dcs terminal close` | 关闭容器 |
+| `dcs terminal upload --path <容器路径> --file <本机文件>` | 本机文件上传到容器 |
+| `dcs terminal download --path <容器路径> --target <本机路径>` | 从容器下载文件到本机 |
+| `dcs terminal close [--force]` | 关闭容器 |
 
 路径用容器内绝对路径（如 `/work/{user_name}/...`），不是本机路径。
 
@@ -273,11 +280,11 @@ dcs auth login --token dcs_pat_xxxx --output json
 | `dcs analysis ls` | 列任务 |
 | `dcs analysis info` / `log` / `start` / `cancel` / `rm` / `consume` | 查详情、日志、控制 |
 
-`-l` 与 `--image` 必填。WDL 流程投递用 **`dcs wdl submit_task`**，不要用 `analysis run`。
+`-l` 与 `--image` 必填。WDL 流程投递用 **`dcs workflow submit_task`**，不要用 `analysis run`。
 
 ---
 
-## wdl — WDL 工作流
+## workflow — WDL 工作流
 
 | 命令 | 说明 |
 |------|------|
@@ -314,6 +321,8 @@ dcs auth login --token dcs_pat_xxxx --output json
 - 自动化 / 脚本优先加 `--output json`
 - 占位符 `<code>` 实际输入时**不要带尖括号**
 - 路径：容器内用 `/work/...`；Files 用 `/Files/...`；本机用本机路径
+- 本地上传：小文件 `--type web`，大文件 `--type oss`；集群路径用 `--cluster-mode other`
+- 下载：小文件优先 `--type web`；大文件或批量用 `ossutil`/`tosutil`/`raysync` 等工具模式
 - 二进制文件（如图片）不要用 `terminal read`；用 `data push` + `data download`
 - 不确定子命令或参数时用 `dcs <cmd> --help`，不要凭记忆编造
 
