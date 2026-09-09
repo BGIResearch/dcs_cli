@@ -8,29 +8,32 @@
 
 ## 下载
 
-国内用户推荐从 **[Gitee Releases](https://gitee.com/caolei-bnu/dcs_cli/releases)** 下载；也可从 **[GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases)** 下载。可按版本选择，只下载需要的平台二进制。
+**请从 DCS 官方 CDN 下载二进制**（国内/海外均可）。CDN 地址：
+
+- 版本列表：[version.txt](https://cdn-refs.dcs.cloud/app/dcs_cli/version.txt)（首行为最新版本）
+- 下载路径：`https://cdn-refs.dcs.cloud/app/dcs_cli/{version}/{文件名}`
+
+> **关于本仓库（GitHub）**：[GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases) 仅用于**展示**版本说明与变更记录，**不作为下载源**。请使用上方 CDN 链接获取可执行文件。
 
 ### Latest（当前最新：v1.2.0）
 
-Gitee：[v1.2.0](https://gitee.com/caolei-bnu/dcs_cli/releases/tag/v1.2.0) · GitHub：[v1.2.0](https://github.com/BGIResearch/dcs_cli/releases/tag/v1.2.0)
+| 平台 | CDN 下载 |
+|------|----------|
+| Linux (amd64) | [dcs-linux-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-linux-amd64) |
+| macOS (Apple Silicon, arm64) | [dcs-darwin-arm64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-arm64) |
+| macOS (Intel, amd64) | [dcs-darwin-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-amd64) |
+| macOS (Universal) | [dcs-darwin-universal](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-universal) |
+| Windows | [dcs.exe](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs.exe) |
+| 校验和 | [SHA256SUMS](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS) |
 
-| 平台 | Gitee（国内推荐） | GitHub |
-|------|-------------------|--------|
-| Linux (amd64) | [dcs-linux-amd64](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-linux-amd64) | [dcs-linux-amd64](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/dcs-linux-amd64) |
-| macOS (Apple Silicon, arm64) | [dcs-darwin-arm64](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-darwin-arm64) | [dcs-darwin-arm64](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/dcs-darwin-arm64) |
-| macOS (Intel, amd64) | [dcs-darwin-amd64](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-darwin-amd64) | [dcs-darwin-amd64](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/dcs-darwin-amd64) |
-| macOS (Universal) | [dcs-darwin-universal](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-darwin-universal) | [dcs-darwin-universal](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/dcs-darwin-universal) |
-| Windows | [dcs.exe](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs.exe) | [dcs.exe](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/dcs.exe) |
-| 校验和 | [SHA256SUMS](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/SHA256SUMS) | [SHA256SUMS](https://github.com/BGIResearch/dcs_cli/releases/download/v1.2.0/SHA256SUMS) |
-
-命令行安装（国内推荐 Gitee）：
+命令行安装：
 
 ```bash
 # Linux
 curl -L -o dcs \
-  https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-linux-amd64
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-linux-amd64
 curl -L -o SHA256SUMS \
-  https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/SHA256SUMS
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing   # 校验通过后再执行
 chmod +x dcs
 sudo mv dcs /usr/local/bin/dcs
@@ -39,9 +42,9 @@ sudo mv dcs /usr/local/bin/dcs
 ```bash
 # macOS（Apple Silicon 用 arm64；Intel 用 amd64；不确定可用 universal）
 curl -L -o dcs \
-  https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs-darwin-arm64
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-arm64
 curl -L -o SHA256SUMS \
-  https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/SHA256SUMS
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 chmod +x dcs
 sudo mv dcs /usr/local/bin/dcs
@@ -50,8 +53,8 @@ sudo mv dcs /usr/local/bin/dcs
 
 ```powershell
 # Windows PowerShell
-Invoke-WebRequest -Uri "https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/dcs.exe" -OutFile dcs.exe
-Invoke-WebRequest -Uri "https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/SHA256SUMS" -OutFile SHA256SUMS
+Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs.exe" -OutFile dcs.exe
+Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS" -OutFile SHA256SUMS
 # 校验（期望哈希见 SHA256SUMS 中 dcs.exe 一行）
 $expected = (Get-Content SHA256SUMS | Where-Object { $_ -match 'dcs\.exe$' }) -replace '\s+dcs\.exe$',''
 $actual = (Get-FileHash -Algorithm SHA256 .\dcs.exe).Hash.ToLower()
@@ -61,7 +64,7 @@ if ($actual -ne $expected.Trim()) { throw "SHA256 mismatch: $actual != $expected
 
 ### 完整性校验（推荐）
 
-每个 Release 附带 [`SHA256SUMS`](https://gitee.com/caolei-bnu/dcs_cli/releases/download/v1.2.0/SHA256SUMS)。下载二进制后应先校验，再执行；校验失败则删除文件，不要运行。
+每个版本在 CDN 均附带 [`SHA256SUMS`](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS)。下载二进制后应先校验，再执行；校验失败则删除文件，不要运行。
 
 当前 **v1.2.0** 哈希：
 
@@ -75,11 +78,13 @@ if ($actual -ne $expected.Trim()) { throw "SHA256 mismatch: $actual != $expected
 
 ### 历史版本
 
-在 [Gitee Releases](https://gitee.com/caolei-bnu/dcs_cli/releases) 或 [GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases) 中选择目标版本（如 `v1.0.0`、`v1.1.0`、`v1.2.0`），下载该版本下的平台附件即可。
+查看 [version.txt](https://cdn-refs.dcs.cloud/app/dcs_cli/version.txt) 获取可用版本列表，将 URL 中的 `{version}` 替换为目标版本（如 `v1.0.0`、`v1.1.0`、`v1.2.0`）即可下载对应平台二进制。
 
-### main 分支（始终为最新二进制）
+[GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases) 可浏览各版本的发布说明，**不提供正式下载**。
 
-`main` 的 `cli/` 目录始终同步 **当前最新版** 各平台 CLI，也可直接下载：
+### main 分支（仓库内参考）
+
+`main` 的 `cli/` 目录同步 **当前最新版** 各平台 CLI，便于在 GitHub 上浏览；**正式安装请使用 CDN**：
 
 | 平台 | 路径 |
 |------|------|
