@@ -2,7 +2,7 @@
 
 通过本机 `dcs` CLI 操作 DCS Cloud：登录配置、项目片区、数据、表格、在线容器、WDL 流程、离线任务、计费等。
 
-当前文档对应版本：**1.2.0**
+当前文档对应版本：**1.3.0**
 
 ---
 
@@ -15,25 +15,25 @@
 
 > **关于本仓库（GitHub）**：[GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases) 仅用于**展示**版本说明与变更记录，**不作为下载源**。请使用上方 CDN 链接获取可执行文件。
 
-### Latest（当前最新：v1.2.0）
+### Latest（当前最新：v1.3.0）
 
 | 平台 | CDN 下载 |
 |------|----------|
-| Linux (amd64) | [dcs-linux-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-linux-amd64) |
-| macOS (Apple Silicon, arm64) | [dcs-darwin-arm64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-arm64) |
-| macOS (Intel, amd64) | [dcs-darwin-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-amd64) |
-| macOS (Universal) | [dcs-darwin-universal](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-universal) |
-| Windows | [dcs.exe](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs.exe) |
-| 校验和 | [SHA256SUMS](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS) |
+| Linux (amd64) | [dcs-linux-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-linux-amd64) |
+| macOS (Apple Silicon, arm64) | [dcs-darwin-arm64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-darwin-arm64) |
+| macOS (Intel, amd64) | [dcs-darwin-amd64](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-darwin-amd64) |
+| macOS (Universal) | [dcs-darwin-universal](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-darwin-universal) |
+| Windows | [dcs.exe](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs.exe) |
+| 校验和 | [SHA256SUMS](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/SHA256SUMS) |
 
 命令行安装：
 
 ```bash
 # Linux
 curl -L -o dcs \
-  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-linux-amd64
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-linux-amd64
 curl -L -o SHA256SUMS \
-  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing   # 校验通过后再执行
 chmod +x dcs
 sudo mv dcs /usr/local/bin/dcs
@@ -42,9 +42,9 @@ sudo mv dcs /usr/local/bin/dcs
 ```bash
 # macOS（Apple Silicon 用 arm64；Intel 用 amd64；不确定可用 universal）
 curl -L -o dcs \
-  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs-darwin-arm64
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs-darwin-arm64
 curl -L -o SHA256SUMS \
-  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS
+  https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 chmod +x dcs
 sudo mv dcs /usr/local/bin/dcs
@@ -53,8 +53,8 @@ sudo mv dcs /usr/local/bin/dcs
 
 ```powershell
 # Windows PowerShell
-Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/dcs.exe" -OutFile dcs.exe
-Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS" -OutFile SHA256SUMS
+Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/dcs.exe" -OutFile dcs.exe
+Invoke-WebRequest -Uri "https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/SHA256SUMS" -OutFile SHA256SUMS
 # 校验（期望哈希见 SHA256SUMS 中 dcs.exe 一行）
 $expected = (Get-Content SHA256SUMS | Where-Object { $_ -match 'dcs\.exe$' }) -replace '\s+dcs\.exe$',''
 $actual = (Get-FileHash -Algorithm SHA256 .\dcs.exe).Hash.ToLower()
@@ -64,21 +64,21 @@ if ($actual -ne $expected.Trim()) { throw "SHA256 mismatch: $actual != $expected
 
 ### 完整性校验（推荐）
 
-每个版本在 CDN 均附带 [`SHA256SUMS`](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.2.0/SHA256SUMS)。下载二进制后应先校验，再执行；校验失败则删除文件，不要运行。
+每个版本在 CDN 均附带 [`SHA256SUMS`](https://cdn-refs.dcs.cloud/app/dcs_cli/v1.3.0/SHA256SUMS)。下载二进制后应先校验，再执行；校验失败则删除文件，不要运行。
 
-当前 **v1.2.0** 哈希：
+当前 **v1.3.0** 哈希：
 
 | 文件 | SHA256 |
 |------|--------|
-| `dcs-linux-amd64` | `f4cf819d2ee899e7071f3e0dd70d54a32ecc574747ab2d0d2b1427c1d83c315b` |
-| `dcs-darwin-amd64` | `81feb704e6030daf6a046a650735bd7dbbf911887cb99ec1464ac86aeaa72ed5` |
-| `dcs-darwin-arm64` | `d8b89e76bdbf424038be271c1d2d77d46e6c7f20a59739b8ccf270ee212ea15e` |
-| `dcs-darwin-universal` | `f30e7cef256fc26b39fe7bdff00b8bba636a7680f7c3b4934847714b8c93843c` |
-| `dcs.exe` | `5cd97323901baeea04af5b77d3208594b1f6630be94a10199b8a7a193af4a228` |
+| `dcs-linux-amd64` | `b97c70df566e5a7cd2108666dbf414d6f4ed5bd506759655b57101e64e1be635` |
+| `dcs-darwin-amd64` | `82b1645f0db45e1095579d1a44fdfb13ce4e85e4dbcc32adf56f98007a313bf4` |
+| `dcs-darwin-arm64` | `bc8f3ce5b245fea7f7bd49bdf362ac7947083e010d39be1f0f3165a02eacd72b` |
+| `dcs-darwin-universal` | `72b29d12e1b0e44f9a63f33a2c2d69a47ec88ca8cd9b4dcc2cd77ccc76b50f60` |
+| `dcs.exe` | `0d8678f43e5a8c5199989d0087df59eb493239ed59790d969b9ba78b25e3b7f8` |
 
 ### 历史版本
 
-查看 [version.txt](https://cdn-refs.dcs.cloud/app/dcs_cli/version.txt) 获取可用版本列表，将 URL 中的 `{version}` 替换为目标版本（如 `v1.0.0`、`v1.1.0`、`v1.2.0`）即可下载对应平台二进制。
+查看 [version.txt](https://cdn-refs.dcs.cloud/app/dcs_cli/version.txt) 获取可用版本列表，将 URL 中的 `{version}` 替换为目标版本（如 `v1.1.0`、`v1.2.0`、`v1.3.0`）即可下载对应平台二进制。
 
 [GitHub Releases](https://github.com/BGIResearch/dcs_cli/releases) 可浏览各版本的发布说明，**不提供正式下载**。
 
